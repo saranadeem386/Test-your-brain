@@ -1,0 +1,131 @@
+body {
+  background-image: url("assets/bg.png");
+  background-size: cover;
+  background-attachment: fixed;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+}
+
+h1 {
+  color: white;
+  margin-top: 150px;
+  margin-bottom: 100px; 
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 3.5rem;
+}
+
+.container { 
+  position: relative; 
+  width: 600px; 
+  height: 500px; 
+  margin: 0 auto; 
+}
+
+.card-base {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+  font-family: 'Segoe UI', Arial, sans-serif;
+  width: 100%;
+  height: 100%;
+  padding: 25px;
+  border-radius: 15px;
+  position: absolute; 
+  top: 0;
+  left: 0;
+  box-sizing: border-box; 
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+}
+
+.container1 {
+  background-color: #FFEB3B;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+
+.container2 {
+  background-color: #4CAF50;
+  transform: rotate(5deg);
+  z-index: 2;
+}
+
+.container3 {
+  background-color: white; 
+  transform: rotate(0deg);
+  z-index: 3;
+}
+.option-row {
+  display: flex;
+  align-items: center;
+  background: #f4f4f4;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  transition: 0.3s ease;
+}
+
+.option-row:hover {
+  background: #ebebeb;
+  border-left: 4px solid yellow; 
+}
+
+button {
+  background: green;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.7;
+}
+
+
+@media screen and (max-width: 600px) {
+  h1 {
+    font-size: 1.8rem;
+    margin: 0 0 40px 0; 
+    text-align: center;
+    width: 100%;
+  }
+
+  .container {
+    width: 85%;
+    height: 480px;
+    margin: 0 auto; 
+    display: flex;
+    justify-content: center;
+  }
+
+  .container1, .container2, .container3 {
+    transform-origin: center; 
+  }
+
+  .container1 {
+    transform: rotate(-4deg);
+  }
+
+  .container2 {
+    transform: rotate(4deg);
+  }
+
+  .card-base {
+    padding: 20px 15px;
+  }
+
+  button {
+    width: 45%;
+    padding: 10px;
+    font-size: 14px;
+  }
+}

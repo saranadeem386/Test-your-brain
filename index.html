@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Quick Knowledge Test</h1>
+
+    <div class="container">
+        <div class="card-base container1"></div>
+            <div class="card-base container2"></div>
+                <div class="card-base container3">
+               <h2 id="question"></h2>
+
+                <div class="option-row">
+                    <input type="radio" name="ans" id="opt0" onclick="saveAnswer(0)"> <span id="label0">Option 1</span>
+                </div>
+                <div class="option-row">
+                    <input type="radio" name="ans" id="opt1" onclick="saveAnswer(1)"> <span id="label1">Option 2</span>
+                </div>
+                <div class="option-row">
+                    <input type="radio" name="ans" id="opt2" onclick="saveAnswer(2)"> <span id="label2">Option 3</span>
+                </div>
+                <div class="option-row">
+                    <input type="radio" name="ans" id="opt3" onclick="saveAnswer(3)"> <span id="label3">Option 4</span>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button onclick="previous()">Previous</button>
+                    <button onclick="nxt()">Next</button>
+                </div>
+                <div id="result-screen" style="display: none; text-align: center;">
+    <h2 style="color: #4CAF50;">Quiz Completed!</h2>
+    <p style="font-size: 24px; font-weight: bold;">Your Score: <span id="score-text"></span>/20</p>
+    <button onclick="location.reload()" style="background: #2196F3;">Restart Quiz</button>
+</div>
+        </div>
+    </div>
+
+    <script>
+        let questions = [
+    {
+        q: "What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "High Tech Markup Language", "Hyper Link Markup Language", "Home Text Markup Language"],
+        correct: 0
+    },
+    {
+        q: "What does CSS stand for?",
+        options: ["Case Sheet", "Cascading Style Sheet", "Color Sheet", "Control Sheet"],
+        correct: 1
+    },
+    {
+        q: "What does JS stand for?",
+        options: ["Java", "Junior Script", "JavaScript", "Just Script"],        
+        correct: 2
+    },
+    {
+        q: "Which HTML tag is used to define an internal style sheet?",
+        options: ["<script>", "<css>", "<style>", "<link>"],
+        correct: 2
+    },
+    {
+        q: "Which property is used to change the background color in CSS?",
+        options: ["color", "bgcolor", "background-color", "canvas-color"],
+        correct: 2
+    },
+    {
+        q: "How do you write 'Hello World' in an alert box?",
+        options: ["msg('Hello World')", "alertBox('Hello World')", "msgBox('Hello World')", "alert('Hello World')"],
+        correct: 3
+    },
+    {
+        q: "Which HTML element is used for the largest heading?",
+        options: ["<heading>", "<h6>", "<h1>", "<head>"],
+        correct: 2
+    },
+    {
+        q: "How do you create a function in JavaScript?",
+        options: ["function myFunction()", "function:myFunction()", "function = myFunction()", "new.function()"],
+        correct: 0
+    },
+    {
+        q: "Which character is used to indicate an end tag in HTML?",
+        options: ["<", "/", "*", "^"],
+        correct: 1
+    },
+    {
+        q: "How do you add a background color for all <h1> elements in CSS?",
+        options: ["h1.all {background-color: #FFFFFF;}", "h1 {background-color: #FFFFFF;}", "all.h1 {background-color: #FFFFFF;}", "h1 {bg-color: #FFFFFF;}"],
+        correct: 1
+    },
+    {
+        q: "How do you call a function named 'myFunction'?",
+        options: ["call myFunction()", "myFunction()", "call function myFunction()", "run.myFunction()"],
+        correct: 1
+    },
+    {
+        q: "What is the correct HTML for referring to an external style sheet?",
+        options: ["<link rel='stylesheet' href='mystyle.css'>", "<style src='mystyle.css'>", "<stylesheet>mystyle.css</stylesheet>", "<link src='mystyle.css'>"],
+        correct: 0
+    },
+    {
+        q: "Which CSS property controls the text size?",
+        options: ["font-style", "text-size", "font-size", "text-style"],
+        correct: 2
+    },
+    {
+        q: "How do you write an IF statement in JavaScript?",
+        options: ["if i = 5 then", "if i == 5 then", "if (i == 5)", "if i = 5"],
+        correct: 2
+    },
+    {
+        q: "How do you add a comment in HTML?",
+        options: ["// This is a comment", "/* This is a comment */", "<!-- This is a comment -->", "' This is a comment"],
+        correct: 2
+    },
+    {
+        q: "Which property is used to change the font of an element?",
+        options: ["font-family", "font-style", "font-weight", "text-family"],
+        correct: 0
+    },
+    {
+        q: "How does a WHILE loop start?",
+        options: ["while (i <= 10; i++)", "while i = 1 to 10", "while (i <= 10)", "loop while (i <= 10)"],
+        correct: 2
+    },
+    {
+        q: "Which HTML attribute is used to define inline styles?",
+        options: ["font", "class", "styles", "style"],
+        correct: 3
+    },
+    {
+        q: "How do you write an IF statement for executing some code if 'i' is NOT equal to 5?",
+        options: ["if (i <> 5)", "if i =! 5 then", "if (i != 5)", "if i <> 5 then"],
+        correct: 2
+    },
+    {
+        q: "Which symbol is used for comments in JavaScript?",
+        options: ["//", "<!--", "/*", "Both // and /* */"],
+        correct: 3
+    }
+];
+
+        let userAnswers = new Array(questions.length).fill(null);
+
+        function saveAnswer(optionIndex) {
+            userAnswers[current] = optionIndex;
+        }
+
+        let current = 0;
+
+        function display() {
+            let data = questions[current];
+
+
+            document.getElementById("question").innerText = data.q;
+
+            document.getElementById("label0").innerText = data.options[0];
+            document.getElementById("label1").innerText = data.options[1];
+            document.getElementById("label2").innerText = data.options[2];
+            document.getElementById("label3").innerText = data.options[3];
+
+            let radios = document.getElementsByName("ans");
+
+            for (let i = 0; i < radios.length; i++) {
+                radios[i].checked = false;
+            }
+
+            if (userAnswers[current] !== null) {
+                let savedIndex = userAnswers[current];
+                radios[savedIndex].checked = true;
+            }
+        }
+
+        function nxt() {
+            if (current < questions.length - 1) {
+                current++;
+                display();
+            } else {
+                showResult();
+            }
+        }
+
+        function previous() {
+            if (current > 0) {
+                current--;
+                display();
+            }
+        }
+       function showResult() {
+    let score = 0;
+    for (let i = 0; i < questions.length; i++) {
+        if (userAnswers[i] === questions[i].correct) {
+            score++;
+        }
+    }
+       
+    document.getElementById("question").style.display = "none";
+    let options = document.getElementsByClassName("option-row");
+    for (let opt of options) {
+        opt.style.display = "none";
+    }
+
+    document.querySelector("div[style*='margin-top: 20px']").style.display = "none";
+
+   
+    const resultScreen = document.getElementById("result-screen");
+    resultScreen.style.display = "block";
+    document.getElementById("score-text").innerText = score;
+       }
+        display();
+
+    </script>
+
+</body>
+
+</html>
